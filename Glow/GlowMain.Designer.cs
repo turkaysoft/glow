@@ -83,9 +83,9 @@
             this.polishToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.portugueseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.russianToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.slovenianToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.spanishToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.turkishToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.slovenianToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.startupToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.windowedToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.fullScreenToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -531,8 +531,8 @@
             this.NET_Selector_List = new Glow.TSCustomComboBox();
             this.NET_DNS_v4_2_V = new System.Windows.Forms.Label();
             this.NET_IPv6Adress_V = new System.Windows.Forms.Label();
-            this.NET_SubnetMask = new System.Windows.Forms.Label();
             this.NET_SubnetMask_V = new System.Windows.Forms.Label();
+            this.NET_SubnetMask = new System.Windows.Forms.Label();
             this.NET_DNS_v4_1 = new System.Windows.Forms.Label();
             this.NET_DNS_v4_2 = new System.Windows.Forms.Label();
             this.NET_Physical_V = new System.Windows.Forms.Label();
@@ -734,6 +734,7 @@
             this.HeaderText = new System.Windows.Forms.Label();
             this.MainToolTip = new System.Windows.Forms.ToolTip(this.components);
             this.HeaderPanel = new System.Windows.Forms.TableLayoutPanel();
+            this.ukrainianToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.LeftMenuPanel.SuspendLayout();
             this.HeaderMenu.SuspendLayout();
             this.MainContent.SuspendLayout();
@@ -1296,7 +1297,8 @@
             this.russianToolStripMenuItem,
             this.slovenianToolStripMenuItem,
             this.spanishToolStripMenuItem,
-            this.turkishToolStripMenuItem});
+            this.turkishToolStripMenuItem,
+            this.ukrainianToolStripMenuItem});
             this.languageToolStripMenuItem.Name = "languageToolStripMenuItem";
             this.languageToolStripMenuItem.Size = new System.Drawing.Size(190, 22);
             this.languageToolStripMenuItem.Text = "Language";
@@ -1401,6 +1403,13 @@
             this.russianToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.russianToolStripMenuItem.Text = "Russian";
             // 
+            // slovenianToolStripMenuItem
+            // 
+            this.slovenianToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(230)))), ((int)(((byte)(230)))));
+            this.slovenianToolStripMenuItem.Name = "slovenianToolStripMenuItem";
+            this.slovenianToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.slovenianToolStripMenuItem.Text = "Slovenian";
+            // 
             // spanishToolStripMenuItem
             // 
             this.spanishToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(230)))), ((int)(((byte)(230)))));
@@ -1415,13 +1424,6 @@
             this.turkishToolStripMenuItem.ShortcutKeyDisplayString = "";
             this.turkishToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.turkishToolStripMenuItem.Text = "Turkish";
-            // 
-            // slovenianToolStripMenuItem
-            // 
-            this.slovenianToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(230)))), ((int)(((byte)(230)))));
-            this.slovenianToolStripMenuItem.Name = "slovenianToolStripMenuItem";
-            this.slovenianToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.slovenianToolStripMenuItem.Text = "Slovenian";
             // 
             // startupToolStripMenuItem
             // 
@@ -7821,19 +7823,6 @@
             this.NET_IPv6Adress_V.TabIndex = 35;
             this.NET_IPv6Adress_V.Text = "N/A";
             // 
-            // NET_DNS_v4_1
-            // NET_SubnetMask
-            this.NET_SubnetMask.AutoSize = true;
-            this.NET_SubnetMask.BackColor = System.Drawing.Color.Transparent;
-            this.NET_SubnetMask.Font = new System.Drawing.Font("Segoe UI Semibold", 10.75F, System.Drawing.FontStyle.Bold);
-            this.NET_SubnetMask.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.NET_SubnetMask.Location = new System.Drawing.Point(10, 823);
-            this.NET_SubnetMask.Margin = new System.Windows.Forms.Padding(3, 0, 3, 25);
-            this.NET_SubnetMask.Name = "NET_SubnetMask";
-            this.NET_SubnetMask.Size = new System.Drawing.Size(132, 20);
-            this.NET_SubnetMask.TabIndex = 36;
-            this.NET_SubnetMask.Text = "Alt Ağ Maskesi:";
-            // 
             // NET_SubnetMask_V
             // 
             this.NET_SubnetMask_V.AutoSize = true;
@@ -7848,8 +7837,20 @@
             this.NET_SubnetMask_V.TabIndex = 37;
             this.NET_SubnetMask_V.Text = "N/A";
             // 
-            // NET_DNS_v4_1
+            // NET_SubnetMask
             // 
+            this.NET_SubnetMask.AutoSize = true;
+            this.NET_SubnetMask.BackColor = System.Drawing.Color.Transparent;
+            this.NET_SubnetMask.Font = new System.Drawing.Font("Segoe UI Semibold", 10.75F, System.Drawing.FontStyle.Bold);
+            this.NET_SubnetMask.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.NET_SubnetMask.Location = new System.Drawing.Point(10, 823);
+            this.NET_SubnetMask.Margin = new System.Windows.Forms.Padding(3, 0, 3, 25);
+            this.NET_SubnetMask.Name = "NET_SubnetMask";
+            this.NET_SubnetMask.Size = new System.Drawing.Size(113, 20);
+            this.NET_SubnetMask.TabIndex = 36;
+            this.NET_SubnetMask.Text = "Alt Ağ Maskesi:";
+            // 
+            // NET_DNS_v4_1
             // 
             this.NET_DNS_v4_1.AutoSize = true;
             this.NET_DNS_v4_1.BackColor = System.Drawing.Color.Transparent;
@@ -8513,7 +8514,7 @@
             this.network_panel_3.Controls.Add(this.NET_P_IP_Adress_V);
             this.network_panel_3.Controls.Add(this.NET_ScrollTop);
             this.network_panel_3.Dock = System.Windows.Forms.DockStyle.Top;
-            this.network_panel_3.Location = new System.Drawing.Point(4, 1233);
+            this.network_panel_3.Location = new System.Drawing.Point(4, 1278);
             this.network_panel_3.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.network_panel_3.Name = "network_panel_3";
             this.network_panel_3.Size = new System.Drawing.Size(784, 90);
@@ -11041,6 +11042,13 @@
             this.HeaderPanel.Size = new System.Drawing.Size(817, 42);
             this.HeaderPanel.TabIndex = 1;
             // 
+            // ukrainianToolStripMenuItem
+            // 
+            this.ukrainianToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(230)))), ((int)(((byte)(230)))));
+            this.ukrainianToolStripMenuItem.Name = "ukrainianToolStripMenuItem";
+            this.ukrainianToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.ukrainianToolStripMenuItem.Text = "Ukrainian";
+            // 
             // GlowMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
@@ -11896,6 +11904,7 @@
         internal System.Windows.Forms.Label OS_WinMachineID_V;
         internal System.Windows.Forms.Label CPU_Features_V;
         private System.Windows.Forms.ToolStripMenuItem slovenianToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem ukrainianToolStripMenuItem;
     }
 }
 

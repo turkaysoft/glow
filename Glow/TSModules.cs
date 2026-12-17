@@ -1012,6 +1012,7 @@ namespace Glow
         public static readonly string ts_lang_sl = ts_lf + @"\Slovenian.ini";           // Slovenian    | sl
         public static readonly string ts_lang_es = ts_lf + @"\Spanish.ini";             // Spanish      | es
         public static readonly string ts_lang_tr = ts_lf + @"\Turkish.ini";             // Turkish      | tr
+        public static readonly string ts_lang_uk = ts_lf + @"\Ukrainian.ini";           // Ukrainian    | uk
         // LANGUAGE MANAGE FUNCTIONS
         // ======================================================================================================
         public static readonly Dictionary<string, string> AllLanguageFiles = new Dictionary<string, string> {
@@ -1032,6 +1033,7 @@ namespace Glow
             { "sl", ts_lang_sl },
             { "es", ts_lang_es },
             { "tr", ts_lang_tr },
+            { "uk", ts_lang_uk },
         };
         public static string TSPreloaderSetDefaultLanguage(string ui_lang)
         {

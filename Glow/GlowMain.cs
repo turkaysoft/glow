@@ -1,4 +1,4 @@
-﻿// ======================================================================================================
+// ======================================================================================================
 // Glow - System Analysis Software
 // © Copyright 2019-2026, Eray Türkay.
 // Publisher: Türkaysoft
@@ -27,6 +27,7 @@ using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Security.Principal;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -64,6 +65,7 @@ namespace Glow
             slovenianToolStripMenuItem.Tag = "sl";
             spanishToolStripMenuItem.Tag = "es";
             turkishToolStripMenuItem.Tag = "tr";
+            ukrainianToolStripMenuItem.Tag = "uk";
             // LANGUAGE SET EVENTS
             // ==================
             arabicToolStripMenuItem.Click += LanguageToolStripMenuItem_Click;
@@ -83,6 +85,7 @@ namespace Glow
             slovenianToolStripMenuItem.Click += LanguageToolStripMenuItem_Click;
             spanishToolStripMenuItem.Click += LanguageToolStripMenuItem_Click;
             turkishToolStripMenuItem.Click += LanguageToolStripMenuItem_Click;
+            ukrainianToolStripMenuItem.Click += LanguageToolStripMenuItem_Click;
             // DYNAMIC THEME LISTENER
             // ==================
             SystemEvents.UserPreferenceChanged += SystemEvents_UserPreferenceChanged;
@@ -428,6 +431,7 @@ namespace Glow
                 { "sl", (ts_lang_sl, slovenianToolStripMenuItem, File.Exists(ts_lang_sl)) },
                 { "es", (ts_lang_es, spanishToolStripMenuItem, File.Exists(ts_lang_es)) },
                 { "tr", (ts_lang_tr, turkishToolStripMenuItem, File.Exists(ts_lang_tr)) },
+                { "uk", (ts_lang_uk, ukrainianToolStripMenuItem, File.Exists(ts_lang_uk)) },
             };
             foreach (var langLoader in languageFiles) { langLoader.Value.menuItem.Enabled = langLoader.Value.fileExists; }
             var (langResource, selectedMenuItem, _) = languageFiles.ContainsKey(lang_mode) ? languageFiles[lang_mode] : languageFiles["en"];
@@ -612,6 +616,33 @@ namespace Glow
         readonly List<string> minidump_files_date_list = new List<string>();
         readonly string mdp_1 = Path.Combine(Program.Windows_disk, @"Windows\Minidump");
         readonly string mdp_2 = Path.Combine(Program.Windows_disk, @"Windows\memory.dmp");
+        private string GetCurrentMicrosoftAccountEmail()
+        {
+            try
+            {
+                string identityName = WindowsIdentity.GetCurrent().Name ?? string.Empty;
+                const string microsoftAccountPrefix = "MicrosoftAccount\\";
+                if (identityName.StartsWith(microsoftAccountPrefix, StringComparison.OrdinalIgnoreCase))
+                {
+                    string identityEmail = identityName.Substring(microsoftAccountPrefix.Length);
+                    if (identityEmail.Contains("@")) { return identityEmail; }
+                }
+                using (RegistryKey accountRoot = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\IdentityCRL\UserExtendedProperties"))
+                {
+                    if (accountRoot == null) { return null; }
+                    string[] accountEmails = accountRoot.GetSubKeyNames().Where(name => name.Contains("@")).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+                    string identityAccountName = identityName.Contains("\\") ? identityName.Substring(identityName.LastIndexOf("\\", StringComparison.Ordinal) + 1) : identityName;
+                    string matchingEmail = accountEmails.FirstOrDefault(email => string.Equals(email, identityAccountName, StringComparison.OrdinalIgnoreCase));
+                    if (!string.IsNullOrEmpty(matchingEmail)) { return matchingEmail; }
+                    return accountEmails.Length == 1 ? accountEmails[0] : null;
+                }
+            }
+            catch (Exception ex)
+            {
+                if (debug_status) { TSErrorLog.LogException(ex, "GetCurrentMicrosoftAccountEmail()"); }
+                return null;
+            }
+        }
         private void Os()
         {
             TSGetLangs software_lang = new TSGetLangs(lang_path);
@@ -625,7 +656,9 @@ namespace Glow
                 // SYSTEM USER
                 if (stealth_status != 1)
                 {
-                    OS_SystemUser_V.SetTextSafe(Environment.UserName);
+                    var currentPrincipal = new WindowsPrincipal(WindowsIdentity.GetCurrent());
+                    string userRole = currentPrincipal.IsInRole(WindowsBuiltInRole.Administrator) ? " (" + software_lang.TSReadLangs("OperatingSystem", "os_user_admin") + ")" : " (" + software_lang.TSReadLangs("OperatingSystem", "os_user_standard") + ")";
+                    OS_SystemUser_V.SetTextSafe(Environment.UserName + userRole);
                 }
                 else
                 {
@@ -662,16 +695,18 @@ namespace Glow
                         {
                             // REGISTERED USER
                             string os_saved_user = Convert.ToString(query_os_rotate["RegisteredUser"]).Trim();
-                            if (!string.IsNullOrEmpty(os_saved_user))
+                            if (stealth_status != 1)
                             {
-                                if (stealth_status != 1)
+                                string accountEmail = GetCurrentMicrosoftAccountEmail();
+                                if (!string.IsNullOrEmpty(accountEmail) && os_saved_user.IndexOf(accountEmail, StringComparison.OrdinalIgnoreCase) < 0)
                                 {
-                                    OS_SavedUser_V.SetTextSafe(os_saved_user);
+                                    os_saved_user = string.IsNullOrEmpty(os_saved_user) ? accountEmail : os_saved_user + " (" + accountEmail + ")";
                                 }
-                                else
-                                {
-                                    OS_SavedUser_V.SetTextSafe(sm_text);
-                                }
+                                OS_SavedUser_V.SetTextSafe(string.IsNullOrEmpty(os_saved_user) ? software_lang.TSReadLangs("Os_Content", "os_c_unknown") : os_saved_user);
+                            }
+                            else if (!string.IsNullOrEmpty(os_saved_user))
+                            {
+                                OS_SavedUser_V.SetTextSafe(sm_text);
                             }
                             else
                             {
@@ -878,11 +913,11 @@ namespace Glow
                                         {
                                             string manifestPath = Path.Combine(cbsDir, "AppxManifest.xml");
                                             if (!File.Exists(manifestPath)) continue;
-                                            using (var reader = System.Xml.XmlReader.Create(manifestPath))
+                                            using (var reader = XmlReader.Create(manifestPath))
                                             {
                                                 while (reader.Read())
                                                 {
-                                                    if (reader.NodeType == System.Xml.XmlNodeType.Element && reader.Name.EndsWith("Identity", StringComparison.OrdinalIgnoreCase))
+                                                    if (reader.NodeType == XmlNodeType.Element && reader.Name.EndsWith("Identity", StringComparison.OrdinalIgnoreCase))
                                                     {
                                                         string verAttr = reader.GetAttribute("Version");
                                                         if (!string.IsNullOrEmpty(verAttr) && Version.TryParse(verAttr, out Version manifestVers))
@@ -913,8 +948,15 @@ namespace Glow
                         try
                         {
                             // SYSTEM COUNTRY AND LANGUAGE
-                            CultureInfo culture_info = CultureInfo.InstalledUICulture;
-                            OS_Country_V.SetTextSafe(culture_info.DisplayName.Trim());
+                            CultureInfo language = CultureInfo.CurrentUICulture;
+                            if (!language.IsNeutralCulture && language.Parent.Name.Length > 0) language = language.Parent;
+                            string region = Registry.GetValue(@"HKEY_CURRENT_USER\Control Panel\International\Geo", "Name", null) as string;
+                            if (!string.IsNullOrWhiteSpace(region))
+                            {
+                                try { region = new RegionInfo(region).NativeName; }
+                                catch (ArgumentException) { }
+                            }
+                            OS_Country_V.SetTextSafe(string.IsNullOrWhiteSpace(region) ? language.DisplayName : $"{language.DisplayName} ({region})");
                         }
                         catch (Exception ex)
                         {
@@ -11266,9 +11308,9 @@ namespace Glow
                     var oldInterp = g.InterpolationMode;
                     var oldComp = g.CompositingQuality;
                     var oldPixel = g.PixelOffsetMode;
-                    g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
-                    g.CompositingQuality = System.Drawing.Drawing2D.CompositingQuality.HighQuality;
-                    g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
+                    g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                    g.CompositingQuality = CompositingQuality.HighQuality;
+                    g.PixelOffsetMode = PixelOffsetMode.HighQuality;
                     try { g.DrawImage(img, rect); }
                     finally
                     {
@@ -11563,6 +11605,7 @@ namespace Glow
                 slovenianToolStripMenuItem.Text = software_lang.TSReadLangs("HeaderLangs", "lang_sl");
                 spanishToolStripMenuItem.Text = software_lang.TSReadLangs("HeaderLangs", "lang_es");
                 turkishToolStripMenuItem.Text = software_lang.TSReadLangs("HeaderLangs", "lang_tr");
+                ukrainianToolStripMenuItem.Text = software_lang.TSReadLangs("HeaderLangs", "lang_uk");
                 // STARTUP VIEW
                 startupToolStripMenuItem.Text = software_lang.TSReadLangs("HeaderMenu", "header_menu_start");
                 windowedToolStripMenuItem.Text = software_lang.TSReadLangs("HeaderViewMode", "header_view_mode_windowed");

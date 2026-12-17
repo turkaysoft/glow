@@ -10,7 +10,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Türkaysoft")]
 [assembly: AssemblyProduct("Glow")]
-[assembly: AssemblyCopyright("© 2019-2026, Eray Türkay.")]
+[assembly: AssemblyCopyright("© 2019-2027, Eray Türkay.")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -29,6 +29,6 @@ using System.Runtime.InteropServices;
 //      Build Number
 //      Revision
 //
-[assembly: AssemblyVersion("26.15.0.0")]
-[assembly: AssemblyFileVersion("26.15.0.0")]
+[assembly: AssemblyVersion("26.16.0.0")]
+[assembly: AssemblyFileVersion("26.16.0.0")]
 [assembly: NeutralResourcesLanguage("tr-TR")]
