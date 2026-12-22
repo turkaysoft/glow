@@ -10,15 +10,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/turkaysoft/glow/releases/latest"><img src="https://img.shields.io/badge/Download-Glow-5a32a3?style=for-the-badge&amp;logo=github" alt="Download the latest release of Glow"></a>
-  <a href="https://buymeacoffee.com/turkaysoft"><img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Donate-0a6628?style=for-the-badge&amp;logo=buy-me-a-coffee&amp;logoColor=white" alt="Buy Me a Coffee"></a>
+  <a href="https://github.com/turkaysoft/glow/releases/latest"><img src=".github/assets/download.svg" width="176" height="36" alt="Download the latest release"></a>
+  <a href="https://buymeacoffee.com/turkaysoft"><img src=".github/assets/buy-me-a-coffee.svg" width="176" height="36" alt="Buy Me a Coffee"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/turkaysoft/glow/releases"><img src="https://img.shields.io/github/downloads/turkaysoft/glow/total?style=flat&amp;color=1a893c&amp;label=Downloads" alt="GitHub downloads"></a>
-  <a href="https://github.com/turkaysoft/glow/stargazers"><img src="https://img.shields.io/github/stars/turkaysoft/glow?style=flat&amp;color=0062cc&amp;label=Stars" alt="GitHub stars"></a>
-  <a href="https://github.com/turkaysoft/glow/releases/latest"><img src="https://img.shields.io/github/v/release/turkaysoft/glow?style=flat&amp;color=5a32a3&amp;label=Latest%20Release" alt="GitHub release"></a>
-  <a href="https://github.com/turkaysoft/glow"><img src="https://img.shields.io/badge/platform-Windows-b31d28?style=flat&amp;label=Platform" alt="Platform"></a>
+  <a href="https://github.com/turkaysoft/glow/releases"><img src="https://img.shields.io/github/downloads/turkaysoft/glow/total?style=flat&amp;color=475569&amp;labelColor=273449&amp;label=Downloads" alt="GitHub downloads"></a>
+  <a href="https://github.com/turkaysoft/glow/stargazers"><img src="https://img.shields.io/github/stars/turkaysoft/glow?style=flat&amp;color=475569&amp;labelColor=273449&amp;label=Stars" alt="GitHub stars"></a>
+  <a href="https://github.com/turkaysoft/glow/releases/latest"><img src="https://img.shields.io/github/v/release/turkaysoft/glow?style=flat&amp;color=475569&amp;labelColor=273449&amp;label=Latest%20Release" alt="GitHub release"></a>
+  <a href="https://github.com/turkaysoft/glow"><img src="https://img.shields.io/badge/platform-Windows-475569?style=flat&amp;labelColor=273449&amp;label=Platform" alt="Platform"></a>
 </p>
 
 <p align="center">
