@@ -10,8 +10,10 @@ jobs:
   build-and-sign:
     runs-on: windows-latest
     steps:
-    - uses: actions/checkout@v6
-    - uses: microsoft/setup-msbuild@v3
+    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      with:
+        persist-credentials: false
+    - uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3
 
     - name: Build x64
       run: msbuild Glow/Glow.sln /p:Configuration=Release /p:Platform="x64" /p:OutputPath="${{ github.workspace }}\Glow\bin\x64\Release"
@@ -28,14 +30,14 @@ jobs:
 
     - name: Upload unsigned
       id: upload-unsigned
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
       with:
         name: unsigned-glow
         path: unsigned/
         if-no-files-found: error
 
     - name: Sign with SignPath
-      uses: signpath/github-action-submit-signing-request@v3
+      uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3
       with:
         api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
         organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
@@ -47,7 +49,8 @@ jobs:
         output-artifact-directory: signed
 
     - name: Publish signed
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
       with:
         name: Glow-Executables-Signed
         path: signed/
+        if-no-files-found: error

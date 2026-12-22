@@ -1,0 +1,29 @@
+name: Feature request
+description: Propose a specific, actionable change to Glow.
+title: "[Request] "
+labels: ["feature request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For early ideas or feedback, start in [Discussions Ideas](https://github.com/turkaysoft/glow/discussions/categories/ideas).
+        Use this form for a concrete change with a clear use case. Check existing issues and discussions first, and link any related discussion rather than repeating it.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and what is difficult today?
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change
+      description: Describe what Glow should do differently. Include examples if useful.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Related discussion, alternatives or extra context (optional)
+      description: Redact personal information before sharing screenshots or reports.

@@ -1,1 +1,11 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Questions and troubleshooting
+    url: https://github.com/turkaysoft/glow/discussions/categories/q-a
+    about: Ask for help understanding or using Glow.
+  - name: Ideas and early feedback
+    url: https://github.com/turkaysoft/glow/discussions/categories/ideas
+    about: Discuss an idea before turning it into a concrete feature request.
+  - name: Report a security vulnerability privately
+    url: https://github.com/turkaysoft/glow/security/advisories/new
+    about: Send sensitive reports privately instead of creating a public issue.
