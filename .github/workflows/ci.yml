@@ -1,0 +1,34 @@
+name: Build Glow
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build (${{ matrix.platform }})
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [x64, ARM64]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3
+      - name: Build release executable
+        shell: pwsh
+        env:
+          BUILD_PLATFORM: ${{ matrix.platform }}
+        run: |
+          msbuild Glow/Glow.sln /m /p:Configuration=Release "/p:Platform=$env:BUILD_PLATFORM"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path "Glow/bin/$env:BUILD_PLATFORM/Release/Glow.exe")) {
+            throw "Expected Glow.exe was not produced for $env:BUILD_PLATFORM."
+          }

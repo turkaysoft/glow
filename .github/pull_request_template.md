@@ -1,49 +1,18 @@
-## Description
+## What changed and why?
 
-Provide a clear and concise description of the changes introduced by this pull request.
+<!-- Summarize the change and the problem it solves. -->
 
-## Motivation
+## Related items
 
-Explain why this change is needed.
-What problem does it solve?
+<!-- Link relevant issues or discussions. Use "Closes #123" only when the PR fully resolves the issue. -->
 
-## Related Issues
+## Testing
 
-Link any related issues.
+<!-- Describe what you tested, which platform you tested on, and what remains untested. -->
 
-Example:
+- [ ] I followed the [contributing guide](https://github.com/turkaysoft/glow/blob/main/CONTRIBUTING.md).
+- [ ] I updated documentation or translations if needed.
 
-* Closes #123
-* Related to #456
+## Screenshots (UI changes only)
 
-## How to Test
-
-Describe how reviewers can test the changes.
-
-Steps:
-
-1. Build the project
-2. Run ...
-3. Verify that ...
-
-## Screenshots (if applicable)
-
-Add screenshots or recordings if the change affects UI or visual behavior.
-
-## Breaking Changes
-
-Does this pull request introduce breaking changes?
-
-* [ ] Yes
-* [ ] No
-
-If yes, describe them.
-
-## Checklist
-
-Before submitting this pull request:
-
-* [ ] My code follows the project guidelines
-* [ ] I tested the changes locally
-* [ ] I updated documentation if necessary
-* [ ] This PR does not introduce new warnings or errors
+<!-- Redact personal or device identifiers from screenshots. -->

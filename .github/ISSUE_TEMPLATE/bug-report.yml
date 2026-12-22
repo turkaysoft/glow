@@ -1,0 +1,56 @@
+name: Bug report
+description: Report a reproducible problem in the latest stable Glow release.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. For troubleshooting questions, use [Discussions Q&A](https://github.com/turkaysoft/glow/discussions/categories/q-a).
+        Report security vulnerabilities [privately](https://github.com/turkaysoft/glow/security/advisories/new), not in this form.
+  - type: input
+    id: glow-version
+    attributes:
+      label: Glow version
+      placeholder: "v26.16"
+    validations:
+      required: true
+  - type: input
+    id: windows-build
+    attributes:
+      label: Windows version and build
+      description: Run winver to find your Windows version and OS build number.
+      placeholder: "Windows 11 25H2, build 26200.x"
+    validations:
+      required: true
+  - type: dropdown
+    id: architecture
+    attributes:
+      label: Glow executable
+      options:
+        - Glow_x64.exe
+        - Glow_arm64.exe
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: Tell us which Glow screen you opened and what you did.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Expected and actual behavior
+      description: Describe what you expected to see and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Screenshots or diagnostics (optional)
+      description: |
+        Issues and their attachments are public. Use Glow's Stealth Mode before exporting, and still review the content and filename for computer names, IP or MAC addresses, serial numbers, product keys and other personal data before uploading.
+        Do not attach raw crash dumps or post security details here.
