@@ -1,0 +1,12 @@
+# Visual Studio local state
+.vs/
+*.user
+
+# Build output (source translations live in the x64 Release tree)
+/Glow/obj/
+/Glow/bin/*
+!/Glow/bin/x64/
+/Glow/bin/x64/*
+!/Glow/bin/x64/Release/
+/Glow/bin/x64/Release/*
+!/Glow/bin/x64/Release/g_langs/
