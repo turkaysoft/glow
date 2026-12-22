@@ -18,6 +18,6 @@ msbuild Glow\Glow.sln /m /p:Configuration=Release /p:Platform=x64
 msbuild Glow\Glow.sln /m /p:Configuration=Release /p:Platform=ARM64
 ```
 
-The executables are written to `Glow/bin/x64/Release/` and `Glow/bin/ARM64/Release/`, respectively. Run the executable for your architecture and check the screens or features your change touches. These local builds do not use the release signing workflow.
+The executables are written to `Glow/bin/x64/Release/` and `Glow/bin/ARM64/Release/`, respectively. Run the executable for your architecture and check the screens or features your change touches.
 
 Keep pull requests focused and state what you tested, which platform you used, and what remains untested. If you share screenshots or diagnostic reports, review them and their filenames for personal or device identifiers first.
