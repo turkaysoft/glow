@@ -6,6 +6,3 @@ contact_links:
   - name: Ideas and early feedback
     url: https://github.com/turkaysoft/glow/discussions/categories/ideas
     about: Discuss an idea before turning it into a concrete feature request.
-  - name: Report a security vulnerability privately
-    url: https://github.com/turkaysoft/glow/security/advisories/new
-    about: Send sensitive reports privately instead of creating a public issue.
