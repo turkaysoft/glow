@@ -1,31 +1,32 @@
-# Security Policy
+# Security policy
 
-We take the security of this project seriously. To ensure the safety of our users, we focus our efforts on maintaining the most recent version of the software.
+## Supported versions
 
-## Supported Versions
+| Version | Security updates and bug fixes |
+| --- | --- |
+| [Latest stable release](https://github.com/turkaysoft/glow/releases/latest) | Supported |
+| Earlier releases | Not supported |
 
-We only provide security updates and bug fixes for the **latest stable release**. We recommend all users upgrade to the latest version as soon as possible to stay protected.
+Upgrade to the latest stable release to receive fixes.
 
-| Version | Supported |
-| ------- | --------- |
-| Latest  | ✅ Yes    |
-| Older   | ❌ No     |
+## Report a vulnerability
 
-## Reporting a Vulnerability
+**[Report a vulnerability privately on GitHub](https://github.com/turkaysoft/glow/security/advisories/new).** Do not open a public issue or discussion for a vulnerability.
 
-If you discover a security vulnerability, please **do not open a public issue.** Public disclosure before a fix is available puts all users at risk.
+| Include | What to tell us |
+| --- | --- |
+| **Affected version** | The Glow version and, if relevant, your Windows version and architecture. |
+| **Steps to reproduce** | What you did and what happened, with a small example if it helps. |
+| **Impact** | Who or what may be affected. |
 
-### How to Report
-Please report vulnerabilities privately using the GitHub **"Report a vulnerability"** feature:
-1. Navigate to the [Security](https://github.com/turkaysoft/glow/security/advisories/new) tab of this repository.
-2. Click on **"Advisories"** and then **"Report a vulnerability"**.
+Include relevant details in the private report only. Remove unnecessary personal or device information from screenshots, logs, or examples.
 
-### Our Process
-* **Acknowledgment:** We will acknowledge your report within 48 hours.
-* **Fix & Disclosure:** We will work on a fix as a priority. Once a patch is released, we will publish a security advisory to inform the community, giving you full credit for the discovery.
+## What happens next
 
-## Responsible Disclosure
-We ask that you follow responsible disclosure principles by giving us a reasonable amount of time to address the issue before sharing any information publicly.
+| Step | What to expect |
+| --- | --- |
+| **Acknowledgment** | We will acknowledge your report within 48 hours. |
+| **Fix** | We will prioritize addressing the issue. |
+| **Disclosure** | After releasing a patch, we will publish a security advisory and give you full credit for the discovery, respecting your preferred attribution or anonymity. |
 
----
-**Thank you for helping us keep this project secure.**
+Please give us a reasonable amount of time to address the issue before sharing details publicly.
