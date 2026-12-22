@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/turkaysoft/glow/releases/latest"><img src=".github/assets/download.svg" width="176" height="36" alt="Download the latest release"></a>
-  <a href="https://buymeacoffee.com/turkaysoft"><img src=".github/assets/buy-me-a-coffee.svg" width="176" height="36" alt="Buy Me a Coffee"></a>
+  <a href="https://github.com/turkaysoft/glow/releases/latest"><img src=".github/assets/download.svg?v=7bf65697" width="176" height="36" alt="Download the latest release"></a>
+  <a href="https://buymeacoffee.com/turkaysoft"><img src=".github/assets/buy-me-a-coffee.svg?v=657f841c" width="176" height="36" alt="Buy Me a Coffee"></a>
 </p>
 
 <p align="center">
