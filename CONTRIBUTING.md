@@ -7,7 +7,7 @@
 
 ## Title conventions
 
-Use a concise English title with one prefix. For Issues and Discussions, use `[Bug]`, `[Request]`, `[Question]`, `[Feedback]`, `[Announcement]`, or `[Roadmap]` as appropriate. For pull requests, use `[Fix]`, `[Feature]`, `[Translation]`, `[Docs]`, or `[Maintenance]`. For example, `[Bug] Incorrect driver count` or `[Fix] Correct the driver count`.
+Use a concise English title with one prefix. For Issues and Discussions, use `[Bug]`, `[Request]`, `[Question]`, `[Feedback]`, `[Announcement]`, `[Roadmap]`, or `[Internal]` as appropriate. Reserve `[Internal]` for maintainer-owned work. For pull requests, use `[Fix]`, `[Feature]`, `[Translation]`, `[Docs]`, or `[Maintenance]`. For example, `[Bug] Incorrect driver count` or `[Fix] Correct the driver count`.
 
 ## Build locally
 
