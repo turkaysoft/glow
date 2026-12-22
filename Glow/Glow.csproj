@@ -327,5 +327,12 @@
     <None Include="glow_images\glow_ui\theme_light\cx_bt_finder_light.png" />
     <Content Include="GlowLogo.ico" />
   </ItemGroup>
+  <!-- The tracked x64 Release language files also ship with ARM64 builds. -->
+  <ItemGroup Condition="'$(PlatformTarget)' == 'ARM64'">
+    <Content Include="bin\x64\Release\g_langs\*.ini">
+      <TargetPath>g_langs\%(Filename)%(Extension)</TargetPath>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

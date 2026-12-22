@@ -18,6 +18,13 @@ msbuild Glow\Glow.sln /m /p:Configuration=Release /p:Platform=x64
 msbuild Glow\Glow.sln /m /p:Configuration=Release /p:Platform=ARM64
 ```
 
-The executables are written to `Glow/bin/x64/Release/` and `Glow/bin/ARM64/Release/`, respectively. Run the executable for your architecture and check the screens or features your change touches.
+The executables are written to `Glow/bin/x64/Release/` and `Glow/bin/ARM64/Release/`, respectively. Each output uses the tracked translations in `Glow/bin/x64/Release/g_langs/`. Run the executable for your architecture and check the screens or features your change touches.
 
 Keep pull requests focused and state what you tested, which platform you used, and what remains untested. If you share screenshots or diagnostic reports, review them and their filenames for personal or device identifiers first.
+
+## Release checklist
+
+- Build both x64 and ARM64. Smoke-test each on the matching Windows architecture where available.
+- Check that the ZIP contains both named executables and one shared `g_langs/` directory next to them, including `English.ini`.
+- Check `TSUpdater.exe` separately before packaging. It is built outside this repository and is not covered by Glow's build checks.
+- Verify the final ZIP and record its SHA-256 in the release notes. Recheck the checksum whenever the uploaded ZIP is replaced.
