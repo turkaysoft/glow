@@ -7,8 +7,8 @@
     </linearGradient>
   </defs>
   <rect x="0.5" y="0.5" width="175" height="35" rx="9" fill="url(#bg)" stroke="#FFFFFF" stroke-opacity=".16"/>
-  <g transform="translate(38 9)" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(42 9)" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
     <path d="M9 1.5v10m-4-4 4 4 4-4M2 12v3.5c0 1 .8 1.8 1.8 1.8h10.4c1 0 1.8-.8 1.8-1.8V12"/>
   </g>
-  <text x="64" y="18" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Download</text>
+  <text x="68" y="18" textLength="66" lengthAdjust="spacingAndGlyphs" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Download</text>
 </svg>

@@ -15,10 +15,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/turkaysoft/glow/releases"><img src="https://img.shields.io/github/downloads/turkaysoft/glow/total?style=flat&amp;color=475569&amp;labelColor=273449&amp;label=Downloads" alt="GitHub downloads"></a>
-  <a href="https://github.com/turkaysoft/glow/stargazers"><img src="https://img.shields.io/github/stars/turkaysoft/glow?style=flat&amp;color=475569&amp;labelColor=273449&amp;label=Stars" alt="GitHub stars"></a>
-  <a href="https://github.com/turkaysoft/glow/releases/latest"><img src="https://img.shields.io/github/v/release/turkaysoft/glow?style=flat&amp;color=475569&amp;labelColor=273449&amp;label=Latest%20Release" alt="GitHub release"></a>
-  <a href="https://github.com/turkaysoft/glow"><img src="https://img.shields.io/badge/platform-Windows-475569?style=flat&amp;labelColor=273449&amp;label=Platform" alt="Platform"></a>
+  <a href="https://github.com/turkaysoft/glow/releases"><img src="https://img.shields.io/github/downloads/turkaysoft/glow/total?style=flat&amp;color=0f766e&amp;labelColor=273449&amp;label=Downloads" alt="GitHub downloads"></a>
+  <a href="https://github.com/turkaysoft/glow/stargazers"><img src="https://img.shields.io/github/stars/turkaysoft/glow?style=flat&amp;color=a16207&amp;labelColor=273449&amp;label=Stars" alt="GitHub stars"></a>
+  <a href="https://github.com/turkaysoft/glow/releases/latest"><img src="https://img.shields.io/github/v/release/turkaysoft/glow?style=flat&amp;color=4f46e5&amp;labelColor=273449&amp;label=Latest%20Release" alt="GitHub release"></a>
+  <a href="https://github.com/turkaysoft/glow"><img src="https://img.shields.io/badge/platform-Windows-0369a1?style=flat&amp;labelColor=273449&amp;label=Platform" alt="Platform"></a>
 </p>
 
 <p align="center">
