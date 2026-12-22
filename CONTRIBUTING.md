@@ -5,6 +5,10 @@
 - For translations, follow the [translation guide](https://github.com/turkaysoft/glow/discussions/20).
 - For security vulnerabilities, follow [the security policy](SECURITY.md) and report privately.
 
+## Title conventions
+
+Use a concise English title with one prefix. For Issues and Discussions, use `[Bug]`, `[Request]`, `[Question]`, `[Feedback]`, `[Announcement]`, or `[Roadmap]` as appropriate. For pull requests, use `[Fix]`, `[Feature]`, `[Translation]`, `[Docs]`, or `[Maintenance]`. For example, `[Bug] Incorrect driver count` or `[Fix] Correct the driver count`.
+
 ## Build locally
 
 Use Windows, Visual Studio or Visual Studio Build Tools with the .NET desktop development tools and the .NET Framework 4.8.1 targeting pack. Open `Glow/Glow.sln` in Visual Studio, or run these commands from a Visual Studio Developer Command Prompt in the repository root:
