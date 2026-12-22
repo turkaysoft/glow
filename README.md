@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/turkaysoft/glow/releases/latest"><img src="https://img.shields.io/badge/Download-Glow-5a32a3?style=for-the-badge&amp;logo=github" alt="Download the latest release of Glow"></a>
+  <a href="https://buymeacoffee.com/turkaysoft"><img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Donate-0a6628?style=flat&amp;logo=buy-me-a-coffee&amp;logoColor=white" height="28" alt="Buy Me A Coffee"></a>
 </p>
 
 <p align="center">
@@ -26,9 +27,12 @@
 
 ## Explore Glow
 
-- **Inspect your PC.** View CPU, graphics, memory, storage, and battery details alongside drivers and Windows services.
-- **Diagnose and benchmark.** Test CPU, memory, and disk performance, troubleshoot connections, or check your display.
-- **Export a report.** Save system information as TXT, HTML, Markdown, or JSON.
+- **Hardware:** Inspect your motherboard and BIOS, CPU cores and caches, memory modules, graphics, storage health, and battery wear.
+- **Windows and software:** Check your Windows build, driver versions, installed apps, and which services are running.
+- **Devices and connectivity:** Inspect USB, Bluetooth, audio, and network adapters. Test DNS or troubleshoot connections.
+- **Benchmarks and display tests:** Measure CPU, memory, and disk performance, and check your display for dead pixels or test its dynamic range.
+- **Maintenance and security:** Run Windows SFC and DISM repair tools, clear temporary files, and review hardware security settings.
+- **Reports:** Export system information as TXT, HTML, Markdown, or JSON for troubleshooting or support.
 
 Available in **18 languages** with light, dark, and system themes. The Glow app uses no third-party libraries.
 
@@ -43,5 +47,3 @@ Download the ZIP and extract all files. Run `Glow_x64.exe` on x64 PCs or `Glow_a
 [Official website](https://turkaysoft.com/glow) · [Questions](https://github.com/turkaysoft/glow/discussions/categories/q-a) · [Report a bug](https://github.com/turkaysoft/glow/issues/new/choose) · [Contribute](CONTRIBUTING.md) · [Translate](https://github.com/turkaysoft/glow/discussions/20)
 
 [MIT license](LICENSE) · [Privacy policy](https://turkaysoft.com/privacy-policy) · [Security reporting](SECURITY.md)
-
-<a href="https://buymeacoffee.com/turkaysoft"><img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Donate-0a6628?style=flat&amp;logo=buy-me-a-coffee&amp;logoColor=white" alt="Buy Me A Coffee"></a>
