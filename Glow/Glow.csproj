@@ -1,0 +1,354 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <ProjectGuid>{6ED642BA-621C-49D2-BFEA-D2279D0A9377}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Glow</RootNamespace>
+    <AssemblyName>Glow</AssemblyName>
+    <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|ARM64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\ARM64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>ARM64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|ARM64'">
+    <OutputPath>bin\ARM64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>ARM64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>GlowLogo.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>Glow.Program</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="glow_modules\GlowGpuNative.cs" />
+    <Compile Include="glow_modules\GlowScmSnapshot.cs" />
+    <Compile Include="glow_modules\GlowFolderSize.cs" />
+    <Compile Include="glow_modules\GlowStartupData.cs" />
+    <Compile Include="glow_modules\GlowMemoryNative.cs" />
+    <Compile Include="glow_modules\GlowPnpNative.cs" />
+    <Compile Include="glow_modules\GlowSystemNative.cs" />
+    <Compile Include="glow_modules\GlowSafeIO.cs" />
+    <Compile Include="glow_modules\GlowInstalledAppsNative.cs" />
+    <Compile Include="GlowMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GlowMain.Designer.cs">
+      <DependentUpon>GlowMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GlowAbout.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GlowAbout.Designer.cs">
+      <DependentUpon>GlowAbout.cs</DependentUpon>
+    </Compile>
+    <Compile Include="glow_tools\GlowBenchDiskTool.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="glow_tools\GlowBenchDiskTool.Designer.cs">
+      <DependentUpon>GlowBenchDiskTool.cs</DependentUpon>
+    </Compile>
+    <Compile Include="glow_tools\GlowBenchMemoryTool.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="glow_tools\GlowBenchMemoryTool.Designer.cs">
+      <DependentUpon>GlowBenchMemoryTool.cs</DependentUpon>
+    </Compile>
+    <Compile Include="glow_tools\GlowBluetoothFinderTool.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="glow_tools\GlowBluetoothFinderTool.Designer.cs">
+      <DependentUpon>GlowBluetoothFinderTool.cs</DependentUpon>
+    </Compile>
+    <Compile Include="glow_tools\GlowCacheCleanupTool.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="glow_tools\GlowCacheCleanupTool.Designer.cs">
+      <DependentUpon>GlowCacheCleanupTool.cs</DependentUpon>
+    </Compile>
+    <Compile Include="glow_tools\GlowBenchCPUTool.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="glow_tools\GlowBenchCPUTool.Designer.cs">
+      <DependentUpon>GlowBenchCPUTool.cs</DependentUpon>
+    </Compile>
+    <Compile Include="glow_tools\GlowDNSTestTool.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="glow_tools\GlowDNSTestTool.Designer.cs">
+      <DependentUpon>GlowDNSTestTool.cs</DependentUpon>
+    </Compile>
+    <Compile Include="glow_tools\GlowHSAuditorTool.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="glow_tools\GlowHSAuditorTool.Designer.cs">
+      <DependentUpon>GlowHSAuditorTool.cs</DependentUpon>
+    </Compile>
+    <Compile Include="glow_tools\GlowMonitorTestTool.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="glow_tools\GlowMonitorTestTool.Designer.cs">
+      <DependentUpon>GlowMonitorTestTool.cs</DependentUpon>
+    </Compile>
+    <Compile Include="glow_tools\GlowNetworkFixTool.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="glow_tools\GlowNetworkFixTool.Designer.cs">
+      <DependentUpon>GlowNetworkFixTool.cs</DependentUpon>
+    </Compile>
+    <Compile Include="glow_tools\GlowPortScannerTool.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="glow_tools\GlowPortScannerTool.Designer.cs">
+      <DependentUpon>GlowPortScannerTool.cs</DependentUpon>
+    </Compile>
+    <Compile Include="glow_tools\GlowSFCandDISMAutoTool.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="glow_tools\GlowSFCandDISMAutoTool.Designer.cs">
+      <DependentUpon>GlowSFCandDISMAutoTool.cs</DependentUpon>
+    </Compile>
+    <Compile Include="glow_tools\GlowShowWiFiPasswordTool.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="glow_tools\GlowShowWiFiPasswordTool.Designer.cs">
+      <DependentUpon>GlowShowWiFiPasswordTool.cs</DependentUpon>
+    </Compile>
+    <Compile Include="glow_tools\GlowStuckPixelFixerTool.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="glow_tools\GlowStuckPixelFixerTool.Designer.cs">
+      <DependentUpon>GlowStuckPixelFixerTool.cs</DependentUpon>
+    </Compile>
+    <Compile Include="glow_tools\GlowSystemIDAnalysisTool.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="glow_tools\GlowSystemIDAnalysisTool.Designer.cs">
+      <DependentUpon>GlowSystemIDAnalysisTool.cs</DependentUpon>
+    </Compile>
+    <Compile Include="glow_tools\GlowWallpaperPreviewTool.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="glow_tools\GlowWallpaperPreviewTool.Designer.cs">
+      <DependentUpon>GlowWallpaperPreviewTool.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TSCustomControls.cs" />
+    <Compile Include="TSModules.cs" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="app.manifest" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="glow_images\glow_ui\theme_light\ct_copy_mc_light.png" />
+    <None Include="glow_images\glow_ui\theme_dark\ct_copy_mc_dark.png" />
+    <None Include="glow_images\glow_ui\theme_light\ct_test_stop_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\ct_test_start_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\ct_fix_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\ct_clean_light.png" />
+    <None Include="glow_images\glow_ui\theme_dark\ct_test_stop_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\ct_test_start_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\ct_fix_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\ct_clean_dark.png" />
+    <None Include="glow_images\glow_ui\theme_light\ct_mb_update_light.png" />
+    <None Include="glow_images\glow_ui\theme_dark\ct_mb_update_dark.png" />
+    <None Include="glow_images\glow_ui\theme_light\lm_export_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\ct_export_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\ct_battery_report_light.png" />
+    <None Include="glow_images\glow_ui\theme_dark\lm_export_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\ct_export_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\ct_battery_report_dark.png" />
+    <None Include="glow_images\glow_ui\theme_light\ct_clear_light.png" />
+    <None Include="glow_images\glow_ui\theme_dark\ct_clear_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\ct_github_dark.png" />
+    <None Include="glow_images\glow_ui\theme_light\ct_github_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\tm_update_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\tm_tools_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\tm_theme_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\tm_startup_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\tm_settings_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\tm_language_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\tm_about_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\lm_usb_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\lm_sound_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\lm_ram_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\lm_os_w11_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\lm_os_w10_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\lm_net_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\lm_mb_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\lm_iservices_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\lm_idrivers_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\lm_iapps_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\lm_gpu_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\lm_disk_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\lm_cpu_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\lm_battery_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\cx_test_monitor_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\cx_test_dynamic_range_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\cx_test_dead_pixel_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\cx_swpt_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\cx_sfc_and_dism_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\cx_network_fix_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\cx_dns_test_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\cx_cache_clean_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\cx_bench_ram_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\cx_bench_disk_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\cx_bench_cpu_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\ct_zip_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\ct_link_light.png" />
+    <None Include="glow_images\glow_ui\theme_dark\tm_update_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\tm_tools_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\tm_theme_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\tm_startup_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\tm_settings_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\tm_language_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\tm_about_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\lm_usb_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\lm_sound_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\lm_ram_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\lm_os_w11_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\lm_os_w10_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\lm_net_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\lm_mb_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\lm_iservices_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\lm_idrivers_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\lm_iapps_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\lm_gpu_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\lm_disk_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\lm_cpu_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\lm_battery_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\cx_test_monitor_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\cx_test_dynamic_range_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\cx_test_dead_pixel_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\cx_swpt_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\cx_sfc_and_dism_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\cx_network_fix_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\cx_dns_test_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\cx_cache_clean_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\cx_bench_ram_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\cx_bench_disk_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\cx_bench_cpu_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\ct_zip_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\ct_link_dark.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="glow_images\glow_ui\theme_light\cx_system_id_light.png" />
+    <None Include="glow_images\glow_ui\theme_dark\cx_system_id_dark.png" />
+    <None Include="glow_images\glow_ui\theme_light\ct_compare_light.png" />
+    <None Include="glow_images\glow_ui\theme_dark\ct_compare_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\ct_opacity_dark.png" />
+    <None Include="glow_images\glow_ui\theme_light\ct_opacity_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\tm_donate_mc_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\tm_donate_light.png" />
+    <None Include="glow_images\glow_ui\theme_dark\tm_donate_mc_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\tm_donate_dark.png" />
+    <None Include="glow_images\glow_ui\theme_light\ct_spf_color_light.png" />
+    <None Include="glow_images\glow_ui\theme_dark\ct_spf_color_dark.png" />
+    <None Include="glow_images\glow_ui\theme_light\ct_spf_toggle_light.png" />
+    <None Include="glow_images\glow_ui\theme_dark\ct_spf_toggle_dark.png" />
+    <None Include="glow_images\glow_ui\theme_light\cx_stuck_pixel_fixer_light.png" />
+    <None Include="glow_images\glow_ui\theme_dark\cx_stuck_pixel_fixer_dark.png" />
+    <None Include="glow_images\glow_ui\theme_light\ct_spf_close_light.png" />
+    <None Include="glow_images\glow_ui\theme_light\ct_spf_add_light.png" />
+    <None Include="glow_images\glow_ui\theme_dark\ct_spf_close_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\ct_spf_add_dark.png" />
+    <None Include="glow_images\glow_ui\theme_light\ct_link_mc_light.png" />
+    <None Include="glow_images\glow_ui\theme_dark\ct_link_mc_dark.png" />
+    <None Include="glow_images\glow_ui\theme_light\ct_image_preview_light.png" />
+    <None Include="glow_images\glow_ui\theme_dark\ct_image_preview_dark.png" />
+    <None Include="glow_images\glow_ui\theme_dark\cx_bt_finder_dark.png" />
+    <None Include="glow_images\glow_ui\theme_light\cx_bt_finder_light.png" />
+    <Content Include="GlowLogo.ico" />
+  </ItemGroup>
+  <!-- The tracked x64 Release language files also ship with ARM64 builds. -->
+  <ItemGroup Condition="'$(PlatformTarget)' == 'ARM64'">
+    <Content Include="bin\x64\Release\g_langs\*.ini">
+      <TargetPath>g_langs\%(Filename)%(Extension)</TargetPath>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="TSUpdaterBridge.cs" />
+    <None Include="TSUpdaterBridge.targets" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="TSUpdaterBridge.targets" />
+  <Import Project="TSVersionSync.targets" />
+</Project>

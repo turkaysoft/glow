@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Sync only after a successful real build and updater verification. -->
+  <Target Name="SynchronizeTSVersion" AfterTargets="Build" DependsOnTargets="CopyVerifiedTSUpdater"
+          Condition="'$(DesignTimeBuild)' != 'true' and '$(SkipCompilerExecution)' != 'true'">
+    <Exec Command="&quot;$(SystemRoot)\System32\WindowsPowerShell\v1.0\powershell.exe&quot; -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\TSVersionSync.ps1&quot; -ProjectDirectory &quot;$(MSBuildProjectDirectory)&quot; -ApplicationName &quot;$(MSBuildProjectName)&quot; -AssemblyPath &quot;$(TargetPath)&quot;" />
+  </Target>
+</Project>

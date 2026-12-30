@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <TSUpdaterProjectPath Condition="'$(TSUpdaterProjectPath)' == ''">$(MSBuildProjectDirectory)\..\TSUpdater\TSUpdater.csproj</TSUpdaterProjectPath>
+    <_BuildSharedTSUpdater Condition="'$(TSUpdaterBinaryPath)' == '' and Exists('$(TSUpdaterProjectPath)')">true</_BuildSharedTSUpdater>
+    <TSUpdaterBinaryPath Condition="'$(TSUpdaterBinaryPath)' == '' and '$(_BuildSharedTSUpdater)' == 'true'">$(MSBuildProjectDirectory)\..\TSUpdater\bin\x64\Release\TSUpdater.exe</TSUpdaterBinaryPath>
+    <TSUpdaterBinaryPath Condition="'$(TSUpdaterBinaryPath)' == ''">$(MSBuildProjectDirectory)\bin\x64\Release\TSUpdater.exe</TSUpdaterBinaryPath>
+  </PropertyGroup>
+  <Target Name="PrepareTSUpdater" BeforeTargets="CoreCompile">
+    <MSBuild Condition="'$(_BuildSharedTSUpdater)' == 'true' and '$(DesignTimeBuild)' != 'true'"
+             Projects="$(TSUpdaterProjectPath)" Targets="Build" Properties="Configuration=Release;Platform=x64"
+             RemoveProperties="OutputPath;IntermediateOutputPath;BaseIntermediateOutputPath;OutDir;TSUpdaterBinaryPath;TSUpdaterProjectPath;TargetFramework;TargetFrameworkVersion;RuntimeIdentifier;PlatformTarget"
+             BuildInParallel="false" />
+    <Error Condition="'$(DesignTimeBuild)' != 'true' and !Exists('$(TSUpdaterBinaryPath)')" Text="Required TSUpdater.exe is missing." />
+    <Error Condition="'$(DesignTimeBuild)' != 'true' and !Exists('$(TSUpdaterBinaryPath).config')" Text="Required TSUpdater.exe.config is missing." />
+    <PropertyGroup>
+      <_TSUpdaterExpectedHash></_TSUpdaterExpectedHash>
+      <_TSUpdaterExpectedConfigHash></_TSUpdaterExpectedConfigHash>
+    </PropertyGroup>
+    <GetFileHash Condition="Exists('$(TSUpdaterBinaryPath)')" Files="$(TSUpdaterBinaryPath)" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="_TSUpdaterExpectedHash" />
+    </GetFileHash>
+    <GetFileHash Condition="Exists('$(TSUpdaterBinaryPath).config')" Files="$(TSUpdaterBinaryPath).config" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="_TSUpdaterExpectedConfigHash" />
+    </GetFileHash>
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <ItemGroup>
+      <_TSUpdaterPinLine Include="[assembly: System.Reflection.AssemblyMetadataAttribute(&quot;TSUpdaterSha256&quot;, &quot;$(_TSUpdaterExpectedHash)&quot;)]" />
+      <_TSUpdaterPinLine Include="[assembly: System.Reflection.AssemblyMetadataAttribute(&quot;TSUpdaterConfigSha256&quot;, &quot;$(_TSUpdaterExpectedConfigHash)&quot;)]" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(IntermediateOutputPath)TSUpdaterPin.g.cs"
+                      Lines="@(_TSUpdaterPinLine)"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" Encoding="UTF-8" />
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)TSUpdaterPin.g.cs" />
+    </ItemGroup>
+  </Target>
+  <Target Name="CopyVerifiedTSUpdater" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Error Condition="!Exists('$(TSUpdaterBinaryPath)')" Text="Required TSUpdater.exe is missing." />
+    <Error Condition="!Exists('$(TSUpdaterBinaryPath).config')" Text="Required TSUpdater.exe.config is missing." />
+    <Copy Condition="'$([System.IO.Path]::GetFullPath($(TSUpdaterBinaryPath)))' != '$([System.IO.Path]::GetFullPath($(TargetDir)TSUpdater.exe))'"
+          SourceFiles="$(TSUpdaterBinaryPath)" DestinationFiles="$(TargetDir)TSUpdater.exe" SkipUnchangedFiles="false" />
+    <Copy Condition="'$([System.IO.Path]::GetFullPath($(TSUpdaterBinaryPath).config))' != '$([System.IO.Path]::GetFullPath($(TargetDir)TSUpdater.exe.config))'"
+          SourceFiles="$(TSUpdaterBinaryPath).config" DestinationFiles="$(TargetDir)TSUpdater.exe.config" SkipUnchangedFiles="false" />
+    <GetFileHash Files="$(TargetDir)TSUpdater.exe" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="_TSUpdaterOutputHash" />
+    </GetFileHash>
+    <GetFileHash Files="$(TargetDir)TSUpdater.exe.config" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="_TSUpdaterOutputConfigHash" />
+    </GetFileHash>
+    <Error Condition="'$(_TSUpdaterExpectedHash)' != '$(_TSUpdaterOutputHash)'" Text="TSUpdater output hash changed after compiling the application. Rebuild with the same updater." />
+    <Error Condition="'$(_TSUpdaterExpectedConfigHash)' != '$(_TSUpdaterOutputConfigHash)'" Text="TSUpdater configuration hash changed after compiling the application. Rebuild with the same updater configuration." />
+  </Target>
+</Project>
