@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/c13ba234-1675-4e67-8920-6b0ec77f0e04" width="900" alt="Glow's Windows interface showing system information">
+  <img width="1010" height="633" alt="Glow UI" src="https://github.com/user-attachments/assets/3999de1f-bbb5-4ff4-bf3d-7c47a6428e5f" />
 </p>
 
 ## Explore Glow
